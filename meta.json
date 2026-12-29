@@ -3,7 +3,7 @@
   "author": "ItsDrDan",
   "description": "Personal project, not a class tool: a translator bot for any Discord server that each owner runs on their own free Cloudflare account, with a guided setup page.",
   "version": "0.1.0",
-  "status": "private test, not published",
+  "status": "trial: public but not announced; guide at https://itsdrdan.github.io/translatorbot/",
   "display": false,
   "kind": "not a study game: keep off the Study Hub and the FCC-Chem/tools catalog",
   "provides": [

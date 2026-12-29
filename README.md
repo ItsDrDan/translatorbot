@@ -2,7 +2,7 @@
 
 Members press and hold a message → Apps → Translate, and read it in their own language. Each server owner runs the bot on their own free Cloudflare account, so nobody shares an allowance.
 
-- **Setup guide:** `docs/index.html`. The owner makes a Discord app, presses Deploy to Cloudflare, pastes the bot token, then presses Finish setup on the bot's own page.
+- **Setup guide:** https://itsdrdan.github.io/translatorbot/ (`docs/index.html`). The owner makes a Discord app, presses Deploy to Cloudflare, pastes the bot token, then presses Finish setup on the bot's own page.
 - **Commands:** Translate, Post translation, `/language`, `/say`. 37 languages.
 - **Settings** (`wrangler.toml`): `GAME = "kingshot"` adds war-game words. Leave `general` for any other server.
 - **Secret:** `DISCORD_TOKEN`, entered in Cloudflare. Never write it in a file that goes to GitHub.
@@ -12,4 +12,4 @@ Members press and hold a message → Apps → Translate, and read it in their ow
 
 `src/translate.js` started as a copy of the translator in `ItsDrDan/kvk` (`bot/src/translate.js`). Fix a bug in one, then check the other.
 
-Before publishing: make the repository public, then fill in `REPO` (and `TIP`, if there is a tip page) in `docs/index.html`.
+`TIP` in `docs/index.html` turns on a tip link. The guide asks search engines not to list it while the bot is being tried out: remove the `robots` line to change that.
