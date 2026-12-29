@@ -44,19 +44,21 @@ STEPS
 2. Cloudflare: press Deploy to Cloudflare in the guide and sign in. Under Git account, connect GitHub. If I land on a different Cloudflare page after that, I go back to the guide, press Deploy to Cloudflare again and pick my GitHub account under Git account.
 3. On that form: paste the token in DISCORD_TOKEN. In GAME, type kingshot if my server plays Kingshot, otherwise leave general. Leave everything else as it is, and leave "Protect with Cloudflare Access" off. Press Deploy and wait for "Success".
 4. Open the new Worker and press Visit. Its address ends in workers.dev. Press Finish setup. I should see three checks.
-5. On that page press "Add it to my Discord server", pick my server and press Authorize. I need the Manage Server permission. Then I close Discord fully and open it again.
+5. On that page press "Add it to my Discord server", pick my server and press Authorize. This may open in the Discord app instead of the browser. I need the Manage Server permission. Then I close Discord fully and open it again.
 6. Test: press and hold a message (right-click on a computer) &gt; Apps &gt; Translate. Other commands: Post translation, /language and /say.
 
 IF SOMETHING IS WRONG
 - The bot's workers.dev page shows what is wrong. Ask me what it says.
 - "Discord did not accept the bot token": a bot token is one long line with two dots in it. Only numbers is the Application ID. Long with no dots is the Public Key. To replace it: Cloudflare &gt; the Worker &gt; Settings &gt; the pencil next to DISCORD_TOKEN &gt; Rotate &gt; paste &gt; Deploy. Then reload the bot's page.
+- The token will not paste: Discord's Copy button may not have worked. I highlight the whole token and press Ctrl+C (Cmd+C on a Mac), then paste with the keyboard.
 - The commands do not show: close Discord fully, open it again and wait a minute.
 
 Start by asking which of the three accounts I already have.</pre></details></div>
 
 <div class="step" id="s1"><div class="head"><span class="num" aria-hidden="true">1</span><h2>Make the bot in Discord</h2></div>
 <ol><li>Open the <a href="https://discord.com/developers/applications" target="_blank" rel="noopener">Discord Developer Portal</a> and press <b>New Application</b>. The name you type is the name members will see.</li>
-<li>Open <b>Bot</b> on the left, then press <b>Reset Token</b>.</li><li>Press <b>Copy</b> and keep the token ready for step 2. Discord shows it only once. It is one long line with <b>two dots</b> in it. If you see only numbers, that is the Application ID, not the token.</li></ol>
+<li>Open <b>Bot</b> on the left, then press <b>Reset Token</b>.</li><li>Press <b>Copy</b> and keep the token ready for step 2. Discord shows it only once. It is one long line with <b>two dots</b> in it. If you see only numbers, that is the Application ID, not the token.</li>
+<li>If it won’t paste in step 2, the Copy button may not have worked. Highlight the whole token and press <b>Ctrl+C</b> (<b>Cmd+C</b> on a Mac).</li></ol>
 <div class="warn"><b>The token is a password.</b> Paste it only into Cloudflare in step 2. Never post it in a chat or send it to anyone, including whoever told you about this bot.</div>
 <label class="done"><input type="checkbox" data-s="s1"> I copied the token</label></div>
 
@@ -73,7 +75,7 @@ Start by asking which of the three accounts I already have.</pre></details></div
 <label class="done"><input type="checkbox" data-s="s3"> I see three checks</label></div>
 
 <div class="step" id="s4"><div class="head"><span class="num" aria-hidden="true">4</span><h2>Add it to your server</h2></div>
-<ol><li>On the same page, press <b>Add it to my Discord server</b> and pick the server. You need the Manage Server permission there.</li><li>Close Discord fully and open it again.</li><li>Press and hold any message (right-click on a computer) → <b>Apps</b> → <b>Translate</b>.</li></ol>
+<ol><li>On the same page, press <b>Add it to my Discord server</b> and pick the server, then press <b>Authorize</b>. You need the Manage Server permission there. If the Discord app is installed, this may open there instead of in the browser.</li><li>Close Discord fully and open it again.</li><li>Press and hold any message (right-click on a computer) → <b>Apps</b> → <b>Translate</b>.</li></ol>
 <label class="done"><input type="checkbox" data-s="s4"> It translated a message</label></div>
 
 <section><h2>What members can do</h2>
