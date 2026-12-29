@@ -90,7 +90,7 @@ Start by asking which of the three accounts I already have.</pre></details></div
 <p id="tip" hidden></p></section>
 </main><script>
 // Fill these in when the bot is published. While REPO is empty the button is switched off, and while TIP is empty no tip link shows.
-var REPO = 'https://github.com/ItsDrDan/translatorbot', TIP = '';
+var REPO = 'https://github.com/ItsDrDan/translatorbot', TIP = 'https://buymeacoffee.com/itsdrdan';
 var d = document.getElementById('deploy');
 if (REPO) d.innerHTML = '<a class="btn" target="_blank" rel="noopener" href="https://deploy.workers.cloudflare.com/?url=' + encodeURIComponent(REPO) + '">Deploy to Cloudflare</a>';
 else d.innerHTML = '<span class="btn off">Deploy to Cloudflare</span><br><b>Private test:</b> this button works once the bot is published.';
