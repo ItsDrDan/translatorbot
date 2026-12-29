@@ -1,0 +1,20 @@
+# Translator bot for Discord (Cloudflare Worker, free plan).
+name = "translator-bot"
+main = "src/index.js"
+compatibility_date = "2026-06-01"
+
+# Remembers the language somebody picked with /language. Cloudflare creates your own copy during setup.
+[[kv_namespaces]]
+binding = "KV"
+id = "00000000000000000000000000000000"
+
+# Does the translating, inside your free daily allowance.
+[ai]
+binding = "AI"
+
+[vars]
+# "general" for any server, "kingshot" to translate war-game words such as rally, shield and march the way players say them.
+GAME = "general"
+
+[observability]
+enabled = false

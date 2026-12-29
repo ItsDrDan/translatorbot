@@ -1,0 +1,16 @@
+{
+  "title": "Discord translator bot (each owner's own Cloudflare)",
+  "author": "ItsDrDan",
+  "description": "Personal project, not a class tool: a translator bot for any Discord server that each owner runs on their own free Cloudflare account, with a guided setup page.",
+  "version": "0.1.0",
+  "status": "private test, not published",
+  "display": false,
+  "kind": "not a study game: keep off the Study Hub and the FCC-Chem/tools catalog",
+  "provides": [
+    {
+      "what": "Discord bot that sets itself up from one bot token: it asks Discord for its own id and public key, registers its commands and saves its own web address, with a status page that says what to fix",
+      "where": "src/discord.js, src/page.js",
+      "use": "call whoAmI, finish and verify from a Cloudflare Worker with a DISCORD_TOKEN secret and a KV binding; tests in test/test.js"
+    }
+  ]
+}
