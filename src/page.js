@@ -3,10 +3,10 @@
 const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
 export const inviteLink = (id) => 'https://discord.com/oauth2/authorize?client_id=' + encodeURIComponent(id) + '&scope=applications.commands&integration_type=0';
 
-const TOKEN_HOW = 'In Cloudflare, open this Worker → <b>Settings</b> → <b>Variables and Secrets</b>. Add a <b>Secret</b> named <code>DISCORD_TOKEN</code>, paste the bot token as its value, and press <b>Deploy</b>. Then reload this page.';
+const TOKEN_HOW = 'In Cloudflare, open this Worker → <b>Settings</b>. Press the pencil next to <code>DISCORD_TOKEN</code>, then <b>Rotate</b>, paste the token and press <b>Deploy</b>. If it is not listed, press <b>Add variable</b> and add a <b>Secret</b> with that name. Then reload this page.';
 const PROBLEMS = {
   token: ['The bot token is missing', TOKEN_HOW],
-  refused: ['Discord did not accept the bot token', 'It may have been copied only in part, or replaced by a newer one. In the Discord Developer Portal open your app → <b>Bot</b> → <b>Reset Token</b> and copy the new one. ' + TOKEN_HOW],
+  refused: ['Discord did not accept the bot token', 'A bot token is one long line with <b>two dots</b> in it. Only numbers is the Application ID, and long with no dots is the Public Key. It may also have been copied only in part, or replaced by a newer one. In the Discord Developer Portal open your app → <b>Bot</b> → <b>Reset Token</b> and copy the new one. ' + TOKEN_HOW],
   discord: ['Discord did not answer', 'Wait a minute, then reload this page.'],
   commands: ['Discord did not accept the commands', 'Wait a minute, then press the button again.'],
   address: ['Discord could not reach this bot', 'A new Worker can take a minute to start. Wait a minute, then press the button again.'],

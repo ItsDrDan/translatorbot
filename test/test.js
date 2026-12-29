@@ -57,6 +57,8 @@ env = world('1005', { KV: undefined }); ok(/storage is not connected/.test(await
 w = await load(); env = world('1006'); mode.unreachable = 1; ok(/could not reach this bot/.test((await press(w, env)).text), 'explains when Discord cannot reach it yet');
 w = await load(); env = world('1007'); mode.commands = 500; ok(/did not accept the commands/.test((await press(w, env)).text) && !app.interactions_endpoint_url, 'explains when the commands are refused');
 env = world('1008', { DISCORD_TOKEN: ' Bot ' + tok('1008') + '\n' }); await get(w, env); ok(calls[0].auth === 'Bot ' + tok('1008'), 'a token pasted with spaces or "Bot" still works');
+const guide = readFileSync(new URL('../docs/index.html', import.meta.url), 'utf8'), pr = (guide.match(/<pre id="prompt"[^>]*>([\s\S]*?)<\/pre>/) || [])[1] || '';
+ok(/Never ask me for it/.test(pr) && /DISCORD_TOKEN/.test(pr) && /Finish setup/.test(pr) && !/<\w/.test(pr), 'the AI prompt covers the setup and protects the token');
 const read = (f) => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
 ok(!/kvk-signup|kingdom ?174|1582546811858583604/i.test(['src/index.js', 'src/discord.js', 'src/page.js', 'src/translate.js', 'wrangler.toml', 'docs/index.html'].map(read).join('')), 'nothing from Kingdom 174 is left in it');
 console.log(fails ? fails + ' FAILED' : 'ALL PASSED'); process.exit(fails ? 1 : 0);

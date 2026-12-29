@@ -15,24 +15,58 @@ h1{font-size:clamp(1.7rem,6vw,2.4rem);line-height:1.15;margin:0 0 12px;text-wrap
 .btn{display:inline-block;min-height:48px;padding:11px 22px;border-radius:10px;background:var(--go);color:#fff;font-weight:600;text-decoration:none;margin:8px 0}.btn.off{background:none;color:var(--soft);border:1px dashed var(--soft)}
 .warn{background:var(--warn);border-left:4px solid var(--warnline);border-radius:8px;padding:10px 14px;margin:12px 0}code{font-size:.92em;overflow-wrap:anywhere}
 details{border-top:1px solid var(--line);padding:4px 0}summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:4px}section{margin-top:36px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:.9rem/1.5 ui-monospace,Menlo,monospace;background:var(--bg);border-radius:8px;padding:12px;max-height:340px;overflow-y:auto}button.btn{border:0;font:600 1rem system-ui,sans-serif;cursor:pointer}#copied{display:block;font-weight:600;color:var(--ok)}
 </style></head><body><main>
 <h1>🌐 Your own Discord translator</h1>
 <p class="lead">Members press and hold a message and read it in their own language. It runs on your own free Cloudflare account, so your server has its own daily allowance.</p>
 <ul class="need" aria-label="Free accounts you need"><li>Discord</li><li><a href="https://dash.cloudflare.com/sign-up" target="_blank" rel="noopener">Cloudflare</a></li><li><a href="https://github.com/signup" target="_blank" rel="noopener">GitHub</a></li></ul>
 <p>All three accounts are free, and Cloudflare’s free plan needs no card. You don’t write any code. A computer is easier than a phone for the setup.</p>
 
+<div class="step" id="ai"><h2>🤖 Want an AI to walk you through it?</h2>
+<p>Copy this and paste it into ChatGPT, Claude, Gemini or any AI you like. It takes you through the setup one step at a time and helps if you get stuck.</p>
+<button class="btn" type="button" id="copy">Copy the prompt</button> <span id="copied" role="status"></span>
+<div class="warn"><b>Never paste your bot token into an AI chat,</b> and check that it isn’t showing in a screenshot you send.</div>
+<details><summary>Read the prompt first</summary><pre id="prompt" tabindex="0">Help me set up a Discord translator bot, one step at a time. I am not a programmer. Give me one short step, then wait for me to say it is done or tell you what I see.
+
+SAFETY
+- My bot token is a password. Never ask me for it, and stop me if I am about to paste it here or send a screenshot that shows it. It goes only into Cloudflare. If I do share it, tell me to press Reset Token in Discord right away.
+- Do not ask me to change the code, pay for anything or add a card.
+- If my screen looks different from these notes, say you are not sure and ask what I see. Do not guess.
+
+WHAT IT IS
+- A free bot that runs on my own Cloudflare account. Members press and hold a message &gt; Apps &gt; Translate.
+- Guide: https://itsdrdan.github.io/translatorbot/
+- Code: https://github.com/ItsDrDan/translatorbot
+- I need free Discord, Cloudflare and GitHub accounts. Ask me first which ones I have.
+
+STEPS
+1. Discord: open https://discord.com/developers/applications, press New Application, name it and create it. Open Bot on the left, press Reset Token, then Copy. Always make a new application. Resetting the token of a bot I already use would stop that bot.
+2. Cloudflare: press Deploy to Cloudflare in the guide and sign in. Under Git account, connect GitHub. If I land on a different Cloudflare page after that, I go back to the guide, press Deploy to Cloudflare again and pick my GitHub account under Git account.
+3. On that form: paste the token in DISCORD_TOKEN. In GAME, type kingshot if my server plays Kingshot, otherwise leave general. Leave everything else as it is, and leave "Protect with Cloudflare Access" off. Press Deploy and wait for "Success".
+4. Open the new Worker and press Visit. Its address ends in workers.dev. Press Finish setup. I should see three checks.
+5. On that page press "Add it to my Discord server", pick my server and press Authorize. I need the Manage Server permission. Then I close Discord fully and open it again.
+6. Test: press and hold a message (right-click on a computer) &gt; Apps &gt; Translate. Other commands: Post translation, /language and /say.
+
+IF SOMETHING IS WRONG
+- The bot's workers.dev page shows what is wrong. Ask me what it says.
+- "Discord did not accept the bot token": a bot token is one long line with two dots in it. Only numbers is the Application ID. Long with no dots is the Public Key. To replace it: Cloudflare &gt; the Worker &gt; Settings &gt; the pencil next to DISCORD_TOKEN &gt; Rotate &gt; paste &gt; Deploy. Then reload the bot's page.
+- The commands do not show: close Discord fully, open it again and wait a minute.
+
+Start by asking which of the three accounts I already have.</pre></details></div>
+
 <div class="step" id="s1"><div class="head"><span class="num" aria-hidden="true">1</span><h2>Make the bot in Discord</h2></div>
 <ol><li>Open the <a href="https://discord.com/developers/applications" target="_blank" rel="noopener">Discord Developer Portal</a> and press <b>New Application</b>. The name you type is the name members will see.</li>
-<li>Open <b>Bot</b> on the left, then press <b>Reset Token</b>.</li><li>Press <b>Copy</b> and keep the token ready for step 2. Discord shows it only once.</li></ol>
+<li>Open <b>Bot</b> on the left, then press <b>Reset Token</b>.</li><li>Press <b>Copy</b> and keep the token ready for step 2. Discord shows it only once. It is one long line with <b>two dots</b> in it. If you see only numbers, that is the Application ID, not the token.</li></ol>
 <div class="warn"><b>The token is a password.</b> Paste it only into Cloudflare in step 2. Never post it in a chat or send it to anyone, including whoever told you about this bot.</div>
 <label class="done"><input type="checkbox" data-s="s1"> I copied the token</label></div>
 
 <div class="step" id="s2"><div class="head"><span class="num" aria-hidden="true">2</span><h2>Put it on your Cloudflare</h2></div>
 <p id="deploy"></p>
-<ol><li>Sign in to Cloudflare, then connect GitHub when it asks. Cloudflare keeps your copy of the bot there.</li>
+<ol><li>Press the button and sign in to Cloudflare. Under <b>Git account</b>, connect GitHub. Cloudflare keeps your copy of the bot there.</li>
+<li>Ended up on a different Cloudflare page? Come back here and press the button again, then pick your GitHub account under <b>Git account</b>.</li>
 <li>Paste the token in the <code>DISCORD_TOKEN</code> box.</li><li>Playing Kingshot? Type <code>kingshot</code> in the <code>GAME</code> box, so words like rally and shield come out right. Otherwise leave it.</li>
-<li>Keep everything else as it is and press the deploy button at the bottom. Wait until it says it is finished.</li></ol>
-<label class="done"><input type="checkbox" data-s="s2"> Cloudflare says it is finished</label></div>
+<li>Keep everything else as it is and press <b>Deploy</b> at the bottom. Wait until it says <b>Success</b>.</li></ol>
+<label class="done"><input type="checkbox" data-s="s2"> Cloudflare says Success</label></div>
 
 <div class="step" id="s3"><div class="head"><span class="num" aria-hidden="true">3</span><h2>Press Finish setup</h2></div>
 <ol><li>In Cloudflare, open your new Worker and press <b>Visit</b>. Its address ends in <code>workers.dev</code>.</li><li>Your bot’s own page opens. Press <b>Finish setup</b>.</li><li>Three green checks mean it works. If something is missing, the page says what to fix.</li></ol>
@@ -49,7 +83,7 @@ details{border-top:1px solid var(--line);padding:4px 0}summary{cursor:pointer;fo
 <details><summary>What does it cost?</summary><p>Nothing on Cloudflare’s free plan. The daily allowance covers roughly 2,000 short messages. If it runs out, the bot says so and starts again at 00:00 UTC. The free plan stops at the limit and does not charge you.</p></details>
 <details><summary>Can it read our chat?</summary><p>No. Discord sends it only the message somebody chooses to translate, or what somebody types into <code>/say</code>. That text goes to the AI on your own Cloudflare account to be translated. The bot does not save it. It saves only each person’s <code>/language</code> choice.</p></details>
 <details><summary>Can strangers add my bot to their server?</summary><p>Only if they have its link, and then they would use up your allowance. To block it: Developer Portal → your app → <b>Installation</b> → set the install link to <b>None</b> and save, then <b>Bot</b> → turn off <b>Public Bot</b>.</p></details>
-<details><summary>It stopped working</summary><p>Open your bot’s <code>workers.dev</code> page again. It checks everything and tells you what to fix. If you reset the bot token, put the new one in Cloudflare: your Worker → <b>Settings</b> → <b>Variables and Secrets</b>.</p></details>
+<details><summary>It stopped working</summary><p>Open your bot’s <code>workers.dev</code> page again. It checks everything and tells you what to fix. If you reset the bot token, put the new one in Cloudflare: your Worker → <b>Settings</b> → the pencil next to <code>DISCORD_TOKEN</code> → <b>Rotate</b> → paste → <b>Deploy</b>.</p></details>
 <details><summary>How do I remove it?</summary><p>Remove the bot in your Discord server settings under <b>Integrations</b>, then delete the Worker in Cloudflare.</p></details>
 <p id="tip" hidden></p></section>
 </main><script>
@@ -59,6 +93,11 @@ var d = document.getElementById('deploy');
 if (REPO) d.innerHTML = '<a class="btn" target="_blank" rel="noopener" href="https://deploy.workers.cloudflare.com/?url=' + encodeURIComponent(REPO) + '">Deploy to Cloudflare</a>';
 else d.innerHTML = '<span class="btn off">Deploy to Cloudflare</span><br><b>Private test:</b> this button works once the bot is published.';
 if (TIP) { var t = document.getElementById('tip'); t.hidden = false; t.innerHTML = 'Is it useful to your server? You can <a target="_blank" rel="noopener" href="' + TIP + '">buy me a coffee</a>. It is optional and unlocks nothing.'; }
+document.getElementById('copy').addEventListener('click', function () {
+  var p = document.getElementById('prompt'), say = function (t) { document.getElementById('copied').textContent = t; };
+  var hand = function () { p.closest('details').open = true; var r = document.createRange(); r.selectNodeContents(p); var s = getSelection(); s.removeAllRanges(); s.addRange(r); say('The prompt is selected below. Copy it from there.'); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(p.textContent).then(function () { say('Copied ✓'); }, hand); else hand();
+});
 var saved = {}; try { saved = JSON.parse(localStorage.getItem('translatorSetup') || '{}'); } catch (e) {}
 document.querySelectorAll('[data-s]').forEach(function (b) {
   var show = function () { document.getElementById(b.dataset.s).classList.toggle('ok', b.checked); };
